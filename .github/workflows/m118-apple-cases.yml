@@ -1,0 +1,47 @@
+name: M1-18 macos-x64 mbx 双版本回归输入和钥匙串
+on:
+  push:
+    branches: [validation/m1-18-six-platforms]
+    paths: [.github/workflows/m118-apple-cases.yml]
+permissions:
+  contents: read
+cache-mode: none
+env:
+  CM_HOST: aarch64-apple-darwin
+  CM_TARGET: x86_64-apple-darwin
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+defaults:
+  run:
+    shell: bash
+jobs:
+  cases:
+    if: github.repository == 'DS-Dev-Org/CM-build-macos-x64-mbx'
+    runs-on: macos-26
+    timeout-minutes: 65
+    env:
+      CM_SOURCE: 0e1abcbbb2cbb8875916a72557255ecc61b6f62a
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: DS-Dev-Org/CM
+          ref: 0e1abcbbb2cbb8875916a72557255ecc61b6f62a
+          persist-credentials: false
+      - name: 编译测试父进程所用的真实原生包与两版翻译
+        run: |
+          sh xtask/src/ci/jobs.sh
+          rustup set default-host "$CM_HOST"
+          rustup toolchain install 1.95.0 --profile minimal --target "$CM_TARGET"
+          bash xtask/src/ci/desktop_cases.sh
+      - name: 验证临时钥匙串读写与删除
+        run: |
+          cargo test --locked --target "$CM_TARGET" -p cm-runtime --lib keychain_roundtrip_and_delete -- --nocapture | tee target/cases/keychain.log
+          grep -F 'keychain_roundtrip_and_delete ... ok' target/cases/keychain.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: inputs-${{ github.run_attempt }}
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            target/cases/
