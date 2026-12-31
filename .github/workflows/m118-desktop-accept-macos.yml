@@ -1,7 +1,7 @@
 name: M1-18 macos-x64 mbx 解包与集成验收
 on:
   push:
-    branches: [validation/m1-18-six-platforms]
+    branches: [validation/m1-18-keychain-handoff]
     paths: [.github/workflows/m118-desktop-accept-macos.yml]
 permissions:
   contents: read
@@ -16,42 +16,42 @@ jobs:
       run:
         shell: bash
     env:
-      CM_ORIGIN: '{"source":"8dea85aec409e5b3a970423788f8119b69b3759b","platform":"macos-x64","lane":"mbx","repository":"DS-Dev-Org/CM-build-macos-x64-mbx","target":"x86_64-apple-darwin","host_run":52962568438,"host_workflow":"78b95f963879bd5d86d36aa49cfb74fb878f5242","worker_run":52962568431,"worker_workflow":"78b95f963879bd5d86d36aa49cfb74fb878f5242","cases_run":52932624032,"cases":{"capabilities.json":"c5b47cfd4bd3ddcf5328a72dbbe741bbac0be759a26eb7b8f9606d458918386e","keychain.log":"265bf03c1f546743e296ba4c0547188df3f152d3b0742ce24ef97b887cf42f07","rustc":"e61cba8ded8c60e985f759f74a221c4773649021477d00b44c7af411eb8c218c","fixtures.tar.gz":"b4c89f7e0eb730ba6e53c80cbd680e0991d9d8f424feab442c9e8c15607a47a4","sha256":"9ec2f5d3b5325e3b9167d26b5cbc10d7720009f646226bd7bc3f8f85e9af7111","source":"aa5aa6a8ef63e093fc80d7e6a90773c6c28be5fb029f3879dc0710bba46d2e30","translate-0.1.0-macos-x64.cmod":"6bf61839f7196a7432141f7b69ad225552d6ec18c7ccb829806c14271cebd5ac","translate-0.1.1-macos-x64.cmod":"28a869a8d1e0160c5cc2df30f4539725674014e0809a485f0688d5b1634567be","translated":"4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"},"codex":"a90885a085ac952293f87ce98e521948bf9cdb2482e003a76bc64a862e67932c","LICENSE":"d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc","NOTICE":"9d71575ecfd9a843fc1677b0efb08053c6ba9fd686a0de1a6f5382fd3c220915","rg":"54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0","pairs":{"cm":{"address":"0x0000000102c23fc0","before":{"name":"cm","sha256":"47fb8332d77612a7adb3f0ab5e27f8129de8841a5e873ed4a89ea6cc130a144d","size":432614712},"elapsed_us":85638171,"function":"main","identity":"8F06609B-6599-3693-8D6E-F97458A0E0DA:x86_64","program":{"name":"cm","sha256":"df63f03b3a8cffe7bd29a432f7654dc2b8b6181e416b91c74e331a15ba25ec8d","size":301947240},"symbols":{"name":"cm-macos-x64-symbols.tar.gz","sha256":"70eb5b41569921be33a7b073c0d76a8484a23c5dcea657f0dbc03097de79dd7a","size":415486026},"target":"x86_64-apple-darwin"},"cm-mod-host":{"target":"x86_64-apple-darwin","identity":"BC2B10F9-CED1-3496-82DA-F3FFEFB1E44F:x86_64","before":{"name":"cm-mod-host","size":6314920,"sha256":"c578cc770c1bbe290b436c5fa1e41c072eca64552dcf9f09dceec47dba792472"},"program":{"name":"cm-mod-host","size":4761304,"sha256":"f6229e335ddd669bae182aab6b6b9393bdec85c3a9b8b51fc35165443a153a53"},"symbols":{"name":"cm-mod-host-macos-x64-symbols.tar.gz","size":6890647,"sha256":"0816c3a0720c8bc61a97a57d36389ab9b98bc9cf927e1b28013a3c9e894aa14f"},"address":"0x00000001000b7f40","function":"main","elapsed_us":3497762}}}'
+      CM_ORIGIN: '{"source":"c5a6577baf8805f372e1a8b8afbf4f6a34cc0a59","platform":"macos-x64","lane":"mbx","repository":"DS-Dev-Org/CM-build-macos-x64-mbx","target":"x86_64-apple-darwin","host_run":53026461922,"host_workflow":"711ee8e13ae040d5797b698a184590a18ecdf24c","worker_run":53026461929,"worker_workflow":"711ee8e13ae040d5797b698a184590a18ecdf24c","cases_run":52932624032,"cases":{"capabilities.json":"c5b47cfd4bd3ddcf5328a72dbbe741bbac0be759a26eb7b8f9606d458918386e","keychain.log":"265bf03c1f546743e296ba4c0547188df3f152d3b0742ce24ef97b887cf42f07","rustc":"e61cba8ded8c60e985f759f74a221c4773649021477d00b44c7af411eb8c218c","fixtures.tar.gz":"b4c89f7e0eb730ba6e53c80cbd680e0991d9d8f424feab442c9e8c15607a47a4","sha256":"9ec2f5d3b5325e3b9167d26b5cbc10d7720009f646226bd7bc3f8f85e9af7111","source":"aa5aa6a8ef63e093fc80d7e6a90773c6c28be5fb029f3879dc0710bba46d2e30","translate-0.1.0-macos-x64.cmod":"6bf61839f7196a7432141f7b69ad225552d6ec18c7ccb829806c14271cebd5ac","translate-0.1.1-macos-x64.cmod":"28a869a8d1e0160c5cc2df30f4539725674014e0809a485f0688d5b1634567be","translated":"4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"},"codex":"a90885a085ac952293f87ce98e521948bf9cdb2482e003a76bc64a862e67932c","LICENSE":"d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc","NOTICE":"9d71575ecfd9a843fc1677b0efb08053c6ba9fd686a0de1a6f5382fd3c220915","rg":"54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0","pairs":{"cm":{"address":"0x0000000102c23fc0","before":{"name":"cm","sha256":"a26d1b696d4005335a44e93c6eb96efbe11ea7ae47bf39dfeb06c05d7562e0c1","size":432598840},"elapsed_us":61199877,"function":"main","identity":"BB9C4CA8-780B-3DAD-80D4-2A4371E17909:x86_64","program":{"name":"cm","sha256":"e1930df110cfefaf3aef53979ac30343f5e5652e9c2b82594d3d6009bed37ae4","size":301933960},"symbols":{"name":"cm-macos-x64-symbols.tar.gz","sha256":"4e98e7a84f393f0ba269802aed2e6cce11418333f2d0c0fc6437e5edab0700d6","size":415480527},"target":"x86_64-apple-darwin"},"cm-mod-host":{"target":"x86_64-apple-darwin","identity":"16D469DD-ACFD-3BB8-97B3-EF6829097487:x86_64","before":{"name":"cm-mod-host","size":6360528,"sha256":"563f41b7719b49c0667686f127eeb70e5f7fc4e6074595556cfc79bd93fa715a"},"program":{"name":"cm-mod-host","size":4797464,"sha256":"306349b49e6b2c3bcd05b537febecfb85bdeee86feeca7b5662fe70a1c8ca25b"},"symbols":{"name":"cm-mod-host-macos-x64-symbols.tar.gz","size":6942966,"sha256":"790bf5eaebec098ba0a33147b57e7f5ee7d84a0ec5d9b923c868fdd47ab390da"},"address":"0x00000001000c13e0","function":"main","elapsed_us":3710767}},"host_attempt":1,"worker_attempt":1}'
       PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: DS-Dev-Org/CM
-          ref: 8dea85aec409e5b3a970423788f8119b69b3759b
+          ref: c5a6577baf8805f372e1a8b8afbf4f6a34cc0a59
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          artifact-ids: '18343097566'
-          run-id: '52962568438'
+          artifact-ids: '18366905905'
+          run-id: '53026461922'
           github-token: ${{ github.token }}
           digest-mismatch: error
           merge-multiple: true
           path: incoming
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          artifact-ids: '18343007842'
-          run-id: '52962568438'
+          artifact-ids: '18366298537'
+          run-id: '53026461922'
           github-token: ${{ github.token }}
           digest-mismatch: error
           merge-multiple: true
           path: incoming
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          artifact-ids: '18328872190'
-          run-id: '52962568431'
+          artifact-ids: '18354883506'
+          run-id: '53026461929'
           github-token: ${{ github.token }}
           digest-mismatch: error
           merge-multiple: true
           path: incoming
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          artifact-ids: '18329256746'
-          run-id: '52962568431'
+          artifact-ids: '18356425090'
+          run-id: '53026461929'
           github-token: ${{ github.token }}
           digest-mismatch: error
           merge-multiple: true
@@ -76,7 +76,7 @@ jobs:
           echo '54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0  ripgrep.tar.gz' | shasum -a 256 -c -
       - name: 验证两份符号、交换拒绝与整包复核
         run: |
-          test "$(git rev-parse HEAD)" = "8dea85aec409e5b3a970423788f8119b69b3759b"
+          test "$(git rev-parse HEAD)" = "c5a6577baf8805f372e1a8b8afbf4f6a34cc0a59"
           python3 -X utf8 -I -B -u xtask/src/ci/desktop_release.py
           cd target/desktop/restored
           test ! -e codex-resources/bwrap
