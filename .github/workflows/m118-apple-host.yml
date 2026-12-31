@@ -1,7 +1,7 @@
 name: M1-18 macos-x64 mbx 冷编译与独立符号
 on:
   push:
-    branches: [validation/m1-18-six-platforms]
+    branches: [validation/m1-18-keychain-handoff]
     paths: [.github/workflows/m118-apple-host.yml]
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
         shell: bash
         working-directory: cm
     env:
-      CM_SOURCE: 8dea85aec409e5b3a970423788f8119b69b3759b
+      CM_SOURCE: c5a6577baf8805f372e1a8b8afbf4f6a34cc0a59
       CM_TEST_COLD: 'true'
       CM_TARGET: x86_64-apple-darwin
       CM_CI_MBX_VERSION: '2.5.1'
@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: DS-Dev-Org/CM
-          ref: 8dea85aec409e5b3a970423788f8119b69b3759b
+          ref: c5a6577baf8805f372e1a8b8afbf4f6a34cc0a59
           path: cm
           persist-credentials: false
       - name: 核对候选和原生并行度

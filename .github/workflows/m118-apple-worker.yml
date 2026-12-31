@@ -1,7 +1,7 @@
 name: M1-18 macos-x64 mbx 修复后的工作进程和独立符号
 on:
   push:
-    branches: [validation/m1-18-six-platforms]
+    branches: [validation/m1-18-keychain-handoff]
     paths: [.github/workflows/m118-apple-worker.yml]
 permissions:
   contents: read
@@ -20,12 +20,12 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 60
     env:
-      CM_SOURCE: 8dea85aec409e5b3a970423788f8119b69b3759b
+      CM_SOURCE: c5a6577baf8805f372e1a8b8afbf4f6a34cc0a59
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: DS-Dev-Org/CM
-          ref: 8dea85aec409e5b3a970423788f8119b69b3759b
+          ref: c5a6577baf8805f372e1a8b8afbf4f6a34cc0a59
           persist-credentials: false
       - name: 核对实编来源和并行度
         run: |
